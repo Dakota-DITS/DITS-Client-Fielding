@@ -124,11 +124,8 @@ function App() {
 
       <header className="site-header">
         <div className="brand-lockup">
-          <span className="brand-mark" aria-hidden="true" />
-          <div>
-            <p className="brand-name">DEWOLFE IT SERVICES</p>
-            <p className="brand-product">Client Fielding</p>
-          </div>
+          <img className="brand-logo" src="/dewolfe-logo.png" alt="DEWOLFE IT SERVICES" />
+          <span className="brand-product">Client Fielding</span>
         </div>
         <nav className="header-links">
           <a href="https://dewolfeitservices.com" target="_blank" rel="noreferrer">
