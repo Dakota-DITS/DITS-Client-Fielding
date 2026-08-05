@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, useTransition } from 'react'
 import { ProspectCard } from './components/ProspectCard'
 import { ProspectMap } from './components/ProspectMap'
 import { ALL_INDUSTRY_IDS, INDUSTRIES } from './data/industries'
+import ditsLogo from './assets/dits-logo.png'
 import { ACTIVE_SERVICES } from './data/services'
 import { searchProspects } from './lib/overpass'
 import {
@@ -124,19 +125,25 @@ function App() {
       <div className="atmosphere" aria-hidden="true" />
 
       <header className="site-header">
-        <div className="brand-lockup">
-          <span className="brand-mark" aria-hidden="true" />
-          <div>
-            <p className="brand-name">DEWOLFE IT SERVICES</p>
-            <p className="brand-product">Client Fielding</p>
-          </div>
-        </div>
+        <a
+          className="brand-lockup"
+          href="https://dewolfeitservices.com"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <img
+            src={ditsLogo}
+            alt="DEWOLFE IT SERVICES"
+            className="brand-logo"
+          />
+          <span className="brand-product">Client Fielding</span>
+        </a>
         <nav className="header-links">
           <a href="https://dewolfeitservices.com" target="_blank" rel="noreferrer">
             Company site
           </a>
-          <a href="https://dewolfeitservices.com" target="_blank" rel="noreferrer">
-            Free consultation
+          <a href="https://get.helpdit.com" target="_blank" rel="noreferrer">
+            Client Connect
           </a>
         </nav>
       </header>
@@ -145,7 +152,13 @@ function App() {
         <section className="hero" aria-label="DEWOLFE IT SERVICES Client Fielding">
           <div className="hero__content">
             <p className="eyebrow">Client Fielding · Salem, Oregon</p>
-            <h1>DEWOLFE IT SERVICES</h1>
+            <h1 className="hero__brand">
+              <img
+                src={ditsLogo}
+                alt="DEWOLFE IT SERVICES"
+                className="hero__logo"
+              />
+            </h1>
             <p className="hero__lede">
               Find Salem-area SMBs that need managed IT like you deliver today — Office 365,
               servers, security, helpdesk/field work, ticketing, and weekly onsite checks.
