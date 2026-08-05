@@ -152,20 +152,32 @@ async function fetchOverpass(query: string): Promise<OverpassResponse> {
   for (const endpoint of OVERPASS_ENDPOINTS) {
     try {
       const controller = new AbortController()
-      const timer = setTimeout(() => controller.abort(), 50000)
+      const timer = setTimeout(() => controller.abort(), 55000)
       const res = await fetch(endpoint, {
         method: 'POST',
-        body: query,
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: new URLSearchParams({ data: query }),
+        headers: {
+          Accept: 'application/json',
+        },
         signal: controller.signal,
       })
       clearTimeout(timer)
 
+      const text = await res.text()
       if (!res.ok) {
         lastError = new Error(`Overpass ${res.status} from ${endpoint}`)
         continue
       }
-      return (await res.json()) as OverpassResponse
+      if (text.trimStart().startsWith('<')) {
+        lastError = new Error(`Overpass returned HTML error from ${endpoint}`)
+        continue
+      }
+      const data = JSON.parse(text) as OverpassResponse
+      if (!Array.isArray(data.elements)) {
+        lastError = new Error(`Unexpected Overpass payload from ${endpoint}`)
+        continue
+      }
+      return data
     } catch (err) {
       lastError = err instanceof Error ? err : new Error(String(err))
     }

@@ -25,7 +25,10 @@ export const INDUSTRIES: IndustryMeta[] = [
     description: 'Clinics, dental, therapy, medical offices',
     osmMatchers: [
       { key: 'amenity', values: ['clinic', 'doctors', 'dentist', 'hospital', 'pharmacy'] },
-      { key: 'healthcare', values: ['*'] },
+      {
+        key: 'healthcare',
+        values: ['doctor', 'dentist', 'clinic', 'centre', 'physiotherapist', 'psychotherapist', 'laboratory'],
+      },
       { key: 'office', values: ['physician', 'therapist'] },
     ],
   },
@@ -34,7 +37,7 @@ export const INDUSTRIES: IndustryMeta[] = [
     label: 'Manufacturing',
     description: 'Light industry, fabrication, production',
     osmMatchers: [
-      { key: 'industrial', values: ['*'] },
+      { key: 'industrial', values: ['factory', 'warehouse', 'oil'] },
       { key: 'man_made', values: ['works'] },
       { key: 'craft', values: ['metal_construction', 'carpenter', 'electronics_repair', 'painter'] },
       { key: 'office', values: ['manufacturer'] },
