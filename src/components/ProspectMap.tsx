@@ -57,15 +57,15 @@ export function ProspectMap({
       scrollWheelZoom={false}
     >
       <TileLayer
-        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
-        url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+        attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+        url="https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png"
       />
       <Circle
         center={[SALEM_CENTER.lat, SALEM_CENTER.lon]}
         radius={radiusMiles * 1609.344}
         pathOptions={{
-          color: '#0B3D3A',
-          fillColor: '#1F6F68',
+          color: '#ffffff',
+          fillColor: '#ffffff',
           fillOpacity: 0.06,
           weight: 1.5,
         }}
