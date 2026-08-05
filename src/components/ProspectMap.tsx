@@ -64,9 +64,9 @@ export function ProspectMap({
         center={[SALEM_CENTER.lat, SALEM_CENTER.lon]}
         radius={radiusMiles * 1609.344}
         pathOptions={{
-          color: '#10b981',
-          fillColor: '#10b981',
-          fillOpacity: 0.08,
+          color: '#ffffff',
+          fillColor: '#ffffff',
+          fillOpacity: 0.06,
           weight: 1.5,
         }}
       />

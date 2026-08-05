@@ -9,19 +9,19 @@
   --muted: #a1a1aa;
   --faint: #71717a;
 
-  /* Brand — DEWOLFE forest green + helpdit emerald */
-  --brand: #04723d;
-  --brand-deep: #03502b;
-  --brand-mid: #0a8f4f;
-  --accent: #10b981;
-  --accent-soft: #34d399;
-  --accent-bright: #6ee7b7;
+  /* Accent — white with glow (high contrast on the dark canvas) */
+  --brand: #f4f4f5;
+  --brand-deep: #d4d4d8;
+  --brand-mid: #ffffff;
+  --accent: #ffffff;
+  --accent-soft: #f4f4f5;
+  --accent-bright: #ffffff;
   --warm: #f59e0b;
 
   --line: rgba(255, 255, 255, 0.08);
-  --line-strong: rgba(255, 255, 255, 0.14);
+  --line-strong: rgba(255, 255, 255, 0.16);
   --shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-  --glow: 0 0 0 1px rgba(16, 185, 129, 0.35), 0 12px 40px rgba(16, 185, 129, 0.18);
+  --glow: 0 0 0 1px rgba(255, 255, 255, 0.4), 0 0 28px rgba(255, 255, 255, 0.22), 0 12px 40px rgba(255, 255, 255, 0.12);
   --radius: 18px;
   --font-display: 'Space Grotesk', sans-serif;
   --font-body: 'Inter', sans-serif;
