@@ -86,13 +86,13 @@ export const INDUSTRIES: IndustryMeta[] = [
 ]
 
 export const SIGNAL_LABELS: Record<OpportunitySignal, string> = {
-  no_website: 'No website listed',
-  weak_web_presence: 'Weak web presence',
-  compliance_heavy: 'Compliance / security needs',
-  infrastructure_likely: 'IT infrastructure likely',
+  no_website: 'Domain / web emergency fit',
+  weak_web_presence: 'Domain / web emergency fit',
+  compliance_heavy: 'Security + M365 fit',
+  infrastructure_likely: 'Server + onsite fit',
   reachable: 'Phone on file',
-  mission_fit: 'Mission-fit SMB / non-profit',
-  nearby: 'Close to Salem HQ',
+  mission_fit: 'Helpdesk / ticketing fit',
+  nearby: 'Onsite service range',
 }
 
 export const ALL_INDUSTRY_IDS = INDUSTRIES.map((i) => i.id)

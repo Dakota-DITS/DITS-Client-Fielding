@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState, useTransition } from 'react'
 import { ProspectCard } from './components/ProspectCard'
 import { ProspectMap } from './components/ProspectMap'
 import { ALL_INDUSTRY_IDS, INDUSTRIES } from './data/industries'
+import { ACTIVE_SERVICES } from './data/services'
 import { searchProspects } from './lib/overpass'
 import {
   downloadCsv,
@@ -146,8 +147,8 @@ function App() {
             <p className="eyebrow">Client Fielding · Salem, Oregon</p>
             <h1>DEWOLFE IT SERVICES</h1>
             <p className="hero__lede">
-              Discover nearby small and mid-sized businesses that may need a trusted IT
-              partner — so you can champion the little guy across the Mid-Willamette Valley.
+              Find Salem-area SMBs that need managed IT like you deliver today — Office 365,
+              servers, security, helpdesk/field work, ticketing, and weekly onsite checks.
             </p>
             <div className="hero__cta">
               <button
@@ -327,8 +328,9 @@ function App() {
                     ))}
                   </ul>
                   <p className="selected-detail__hint">
-                    Pitch angle: position DEWOLFE as the long-term IT partner for teams that
-                    need reliability without enterprise overhead.
+                    Pitch angle: lead with Office 365 + helpdesk/ticketing for day-to-day
+                    reliability, then layer security, servers, and weekly onsite maintenance
+                    where the site has cameras, conference rooms, or on-prem gear.
                   </p>
                 </div>
               )}
@@ -338,26 +340,17 @@ function App() {
 
         <section className="solutions">
           <div className="section-heading">
-            <h2>How DEWOLFE helps these prospects</h2>
+            <h2>Active services to pitch</h2>
             <p>
-              Match outreach to the solutions on{' '}
-              <a href="https://dewolfeitservices.com" target="_blank" rel="noreferrer">
-                dewolfeitservices.com
-              </a>
-              .
+              Scope matches what DEWOLFE actively delivers under managed-service agreements —
+              not a generic MSP menu.
             </p>
           </div>
           <div className="solutions-grid">
-            {[
-              ['IT Risk Management', 'Cyber threats, backups, and operational resilience'],
-              ['Tele-communication', 'Reliable connectivity for customer-facing teams'],
-              ['Domain Management', 'Secure, branded online presence'],
-              ['IT Advisory', 'Technology choices that fit SMB budgets'],
-              ['Website Development', 'Functional sites that win trust'],
-            ].map(([title, copy]) => (
-              <article key={title}>
-                <h3>{title}</h3>
-                <p>{copy}</p>
+            {ACTIVE_SERVICES.map((service) => (
+              <article key={service.id}>
+                <h3>{service.title}</h3>
+                <p>{service.summary}</p>
               </article>
             ))}
           </div>

@@ -29,34 +29,46 @@ export function scoreProspect(input: {
   if (!website) {
     score += 28
     signals.push('no_website')
-    whyFit.push('No public website — Domain Management & Website Development opportunity')
+    whyFit.push(
+      'No public website — Domain Management and Website Emergency Assistance are natural openers',
+    )
   } else if (WEAK_HOST_PATTERNS.some((p) => website.toLowerCase().includes(p))) {
     score += 16
     signals.push('weak_web_presence')
-    whyFit.push('Web presence looks temporary or platform-hosted — upgrade opportunity')
+    whyFit.push(
+      'Fragile web presence — pitch Domain Management plus 72-hour website emergency cover',
+    )
   }
 
   if (input.industry === 'healthcare' || input.industry === 'financial') {
     score += 18
     signals.push('compliance_heavy')
-    whyFit.push('Regulated industry — strong fit for IT Risk Management & advisory')
+    whyFit.push(
+      'Regulated vertical — strong fit for IT Security Administration, Office 365, and access hygiene',
+    )
   }
 
   if (input.industry === 'manufacturing') {
-    score += 14
+    score += 16
     signals.push('infrastructure_likely')
-    whyFit.push('Operations likely depend on networks, telecom, and uptime')
+    whyFit.push(
+      'Ops-heavy site — Server Management, Helpdesk/Field Services, and weekly onsite checks (cameras / conference rooms)',
+    )
   }
 
   if (input.industry === 'nonprofit' || input.industry === 'education') {
     score += 12
     signals.push('mission_fit')
-    whyFit.push('Aligns with DEWOLFE’s commitment to small orgs and non-profits')
+    whyFit.push(
+      'Lean team profile — Office 365 admin, D.I.T.S. ticketing, and helpdesk without a full-time IT hire',
+    )
   }
 
   if (input.industry === 'professional') {
-    score += 10
-    whyFit.push('Professional services firms often need reliable IT without a full-time team')
+    score += 12
+    whyFit.push(
+      'Knowledge workers — Office 365/Teams admin, helpdesk, and IT Advisory for hardware/software choices',
+    )
   }
 
   if (input.phone) {
@@ -67,7 +79,7 @@ export function scoreProspect(input: {
   if (input.distanceMiles <= 8) {
     score += 10
     signals.push('nearby')
-    whyFit.push('Within easy service range of Salem HQ')
+    whyFit.push('Close enough for onsite helpdesk, weekly maintenance, and monthly server checks')
   } else if (input.distanceMiles <= 15) {
     score += 5
     signals.push('nearby')
