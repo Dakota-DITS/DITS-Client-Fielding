@@ -3,6 +3,7 @@ import { ProspectCard } from './components/ProspectCard'
 import { ProspectMap } from './components/ProspectMap'
 import { ALL_INDUSTRY_IDS, INDUSTRIES } from './data/industries'
 import ditsLogo from './assets/dits-logo.png'
+import ditsLogoLockup from './assets/dits-logo-lockup.png'
 import { ACTIVE_SERVICES } from './data/services'
 import { searchProspects } from './lib/overpass'
 import {
@@ -132,7 +133,7 @@ function App() {
           rel="noreferrer"
         >
           <img
-            src={ditsLogo}
+            src={ditsLogoLockup}
             alt="DEWOLFE IT SERVICES"
             className="brand-logo"
           />
