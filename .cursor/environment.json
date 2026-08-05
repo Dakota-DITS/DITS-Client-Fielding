@@ -1,0 +1,10 @@
+{
+  "name": "DITS Client Fielding",
+  "install": "npm ci",
+  "terminals": [
+    {
+      "name": "vite-dev",
+      "command": "npm run dev"
+    }
+  ]
+}
