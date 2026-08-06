@@ -8,6 +8,7 @@ Aligned with the company mission on [dewolfeitservices.com](https://dewolfeitser
 
 - Scans OpenStreetMap for businesses in the Salem / Mid-Willamette Valley area
 - Filters by DEWOLFE target industries (Financial, Healthcare, Manufacturing, Professional Services, Education, Non-Profits)
+- Shows a short description of each business alongside the fit signals
 - Scores each prospect for likely IT-support fit (missing website, compliance-heavy verticals, proximity, reachability)
 - Shows results on a map with save + CSV export for outreach
 
@@ -22,6 +23,23 @@ npm run dev
 npm run build
 npm run preview
 ```
+
+## Deploy on a local server
+
+Build once and serve the static `dist/` folder with any web server:
+
+```bash
+npm run serve   # builds, then serves on http://<host>:4173 (all interfaces)
+```
+
+Or run it as a self-contained container (nginx serving the build on port 80):
+
+```bash
+docker build -t dits-client-fielding .
+docker run -d --name dits -p 8080:80 dits-client-fielding   # http://localhost:8080
+```
+
+The app serves from the site root. To host under a sub-path, set `base` in `vite.config.ts` before building.
 
 ## Notes
 
