@@ -21,6 +21,7 @@ export function exportProspectsCsv(prospects: Prospect[]): string {
   const headers = [
     'Name',
     'Industry',
+    'Description',
     'Score',
     'Distance (mi)',
     'Phone',
@@ -37,6 +38,7 @@ export function exportProspectsCsv(prospects: Prospect[]): string {
     [
       p.name,
       p.industry,
+      p.description,
       p.score,
       p.distanceMiles.toFixed(2),
       p.phone ?? '',

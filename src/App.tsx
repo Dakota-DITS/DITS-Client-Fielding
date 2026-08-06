@@ -318,6 +318,7 @@ function App() {
               {selected && (
                 <div className="selected-detail">
                   <h3>{selected.name}</h3>
+                  <p className="selected-detail__desc">{selected.description}</p>
                   <ul>
                     {selected.whyFit.map((reason) => (
                       <li key={reason}>{reason}</li>

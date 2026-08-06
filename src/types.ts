@@ -29,6 +29,7 @@ export interface Prospect {
   address?: string
   city?: string
   osmType: string
+  description: string
   tags: Record<string, string>
   score: number
   signals: OpportunitySignal[]

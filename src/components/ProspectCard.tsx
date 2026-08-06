@@ -46,6 +46,8 @@ export function ProspectCard({
         {prospect.address ? ` · ${prospect.address}` : ''}
       </p>
 
+      <p className="prospect-card__desc">{prospect.description}</p>
+
       <ul className="signal-list">
         {prospect.signals.slice(0, 4).map((signal) => (
           <li key={signal}>{SIGNAL_LABELS[signal]}</li>

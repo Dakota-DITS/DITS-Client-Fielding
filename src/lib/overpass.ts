@@ -83,6 +83,43 @@ function inferIndustry(tags: Record<string, string>): Industry {
   return 'other'
 }
 
+const INDUSTRY_BLURB: Record<Industry, string> = {
+  financial: 'a financial services business',
+  healthcare: 'a healthcare provider',
+  manufacturing: 'a manufacturing or light-industrial business',
+  professional: 'a professional services firm',
+  education: 'an education or training organization',
+  nonprofit: 'a non-profit or community organization',
+  other: 'a local business',
+}
+
+function humanizeType(raw?: string): string | undefined {
+  if (!raw) return undefined
+  const cleaned = raw.replace(/[_:]/g, ' ').trim().toLowerCase()
+  if (!cleaned || cleaned === 'yes' || cleaned === 'node' || cleaned === 'way') {
+    return undefined
+  }
+  return cleaned
+}
+
+/** Build a short, human-readable description of a prospect. */
+function describeProspect(input: {
+  industry: Industry
+  osmType: string
+  city?: string
+  tags: Record<string, string>
+}): string {
+  const tagged = (input.tags.description || input.tags['description:en'])?.trim()
+  if (tagged) return tagged
+
+  const where = input.city ? `in ${input.city}, OR` : 'in the Salem, OR area'
+  const blurb = INDUSTRY_BLURB[input.industry]
+  const type = humanizeType(input.osmType)
+  const typePart = type && !blurb.includes(type) ? ` (${type})` : ''
+  const sentence = `${blurb.charAt(0).toUpperCase()}${blurb.slice(1)}${typePart} ${where}.`
+  return sentence
+}
+
 function formatAddress(tags: Record<string, string>): string | undefined {
   const parts = [
     tags['addr:housenumber'],
@@ -119,6 +156,8 @@ function toProspect(el: OverpassElement): Prospect | null {
   const phone = tags.phone || tags['contact:phone'] || tags['contact:mobile']
   const email = tags.email || tags['contact:email']
   const distanceMiles = distanceFromSalem(lat, lon)
+  const osmType =
+    tags.office || tags.amenity || tags.healthcare || tags.industrial || tags.craft || el.type
   const scored = scoreProspect({
     industry,
     distanceMiles,
@@ -140,7 +179,8 @@ function toProspect(el: OverpassElement): Prospect | null {
     email,
     address: formatAddress(tags),
     city: tags['addr:city'],
-    osmType: tags.office || tags.amenity || tags.healthcare || tags.industrial || tags.craft || el.type,
+    osmType,
+    description: describeProspect({ industry, osmType, city: tags['addr:city'], tags }),
     tags,
     ...scored,
   }
@@ -187,6 +227,8 @@ export const FALLBACK_PROSPECTS: Prospect[] = (
       address: 'Salem, OR',
       city: 'Salem',
       osmType: 'clinic',
+      description:
+        'A primary-care family clinic in Salem handling patient records and scheduling — a strong fit for HIPAA-minded IT risk management.',
     },
     {
       name: 'Capitol Accounting Partners',
@@ -198,6 +240,8 @@ export const FALLBACK_PROSPECTS: Prospect[] = (
       address: 'Salem, OR',
       city: 'Salem',
       osmType: 'accountant',
+      description:
+        'A downtown Salem accounting and tax practice managing sensitive client financials that depend on secure, reliable systems.',
     },
     {
       name: 'Cascade Legal Group',
@@ -209,6 +253,8 @@ export const FALLBACK_PROSPECTS: Prospect[] = (
       address: 'Salem, OR',
       city: 'Salem',
       osmType: 'lawyer',
+      description:
+        'A small Salem law firm running on a temporary website builder — a clear web development and domain management opportunity.',
     },
     {
       name: 'Marion Community Foundation',
@@ -220,6 +266,8 @@ export const FALLBACK_PROSPECTS: Prospect[] = (
       address: 'Salem, OR',
       city: 'Salem',
       osmType: 'ngo',
+      description:
+        'A local non-profit foundation serving Marion County that needs practical, budget-friendly IT support and advisory.',
     },
     {
       name: 'Keizer Learning Academy',
@@ -231,6 +279,8 @@ export const FALLBACK_PROSPECTS: Prospect[] = (
       address: 'Keizer, OR',
       city: 'Keizer',
       osmType: 'school',
+      description:
+        'A Keizer education center supporting students and staff who rely on steady networks, devices, and connectivity.',
     },
     {
       name: 'Santiam Fabrication Co.',
@@ -242,6 +292,8 @@ export const FALLBACK_PROSPECTS: Prospect[] = (
       address: 'Salem, OR',
       city: 'Salem',
       osmType: 'industrial',
+      description:
+        'A Salem-area metal fabrication shop whose production depends on uptime, telecom, and resilient infrastructure.',
     },
   ] as const
 ).map((row, index) => {
